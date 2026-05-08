@@ -1,0 +1,233 @@
+<main class="portfolio">
+  <header class="site-header">
+    <a class="brand" href="#home">HARI</a>
+
+    <nav class="nav-links" aria-label="Primary navigation">
+      @for (item of navItems; track item.href) {
+        <a [href]="item.href">{{ item.label }}</a>
+      }
+    </nav>
+  </header>
+
+  <section id="home" class="hero section-shell">
+    <div class="hero-copy reveal">
+      <p class="hello">Hello!</p>
+      <h1>I'm <span>{{ profile.name }}</span></h1>
+      <p class="role">A Full Stack Developer</p>
+      <p class="intro">
+        I build enterprise web applications with Angular, Java, Spring Boot,
+        Microservices, PostgreSQL, REST APIs, and clean production-ready UI.
+      </p>
+      <div class="hero-actions">
+        <a class="button primary" href="#contact">Hire Me</a>
+        <a class="button outline" href="#projects">My Works</a>
+      </div>
+    </div>
+
+  </section>
+
+  <section class="stats section-shell" aria-label="Career highlights">
+    @for (item of highlights; track item.label) {
+      <article class="stat-card reveal">
+        <strong>{{ item.value }}</strong>
+        <span>{{ item.label }}</span>
+      </article>
+    }
+  </section>
+
+  <section id="about" class="about section-shell">
+    <div class="section-content reveal">
+      <div class="section-title">
+        <span>About</span>
+        <h2>About Me</h2>
+      </div>
+      <p>
+        Full Stack Developer with 2 years of experience in web application
+        development, specializing in frontend and backend technologies including
+        Angular, Java, Spring Boot, PostgreSQL, JavaScript, REST APIs, and
+        Microservices Architecture.
+      </p>
+      <p>
+        I am a quick learner who adapts to changing project requirements and
+        consistently delivers quality results across enterprise operations,
+        vessel management, dashboards, reports, and payroll workflows.
+      </p>
+
+      <dl class="profile-list">
+        <div>
+          <dt>Name:</dt>
+          <dd>{{ profile.name }}</dd>
+        </div>
+        <div>
+          <dt>Address:</dt>
+          <dd>{{ profile.location }}</dd>
+        </div>
+        <div>
+          <dt>Postal code:</dt>
+          <dd>{{ profile.postalCode }}</dd>
+        </div>
+        <div>
+          <dt>Email:</dt>
+          <dd>{{ profile.email }}</dd>
+        </div>
+        <div>
+          <dt>Phone:</dt>
+          <dd>{{ profile.phone }}</dd>
+        </div>
+      </dl>
+
+      <p class="project-count"><span>2+</span> Enterprise projects completed</p>
+      <a class="button primary" href="hari-resume.pdf" target="_blank" rel="noreferrer">Download CV</a>
+    </div>
+  </section>
+
+  <section id="resume" class="section-shell resume-section">
+    <div class="section-title centered reveal">
+      <span>Resume</span>
+      <h2>Resume</h2>
+      <p>Experience, education, and training shaped by real enterprise delivery.dfsfer</p>
+    </div>
+
+    <div class="resume-grid">
+      @for (item of resumeCards; track item.title) {
+        <article class="resume-card reveal">
+          <strong>{{ item.period }}</strong>
+          <h3>{{ item.title }}</h3>
+          <p class="place">{{ item.place }}</p>
+          <p>{{ item.details }}</p>
+        </article>
+      }
+    </div>
+
+    <div class="center-action">
+      <a class="button primary large" href="hari-resume.pdf" target="_blank" rel="noreferrer">Download CV</a>
+    </div>
+  </section>
+
+  <section id="services" class="section-shell services-section">
+    <div class="section-title centered reveal">
+      <span>Services</span>
+      <h2>What I Do</h2>
+      <p>Practical full-stack support for businesses that need reliable application delivery.</p>
+    </div>
+
+    <div class="service-grid">
+      @for (service of services; track service) {
+        <article class="service-card reveal">
+          <span class="service-icon">✦</span>
+          <h3>{{ service }}</h3>
+        </article>
+      }
+    </div>
+  </section>
+
+  <section id="skills" class="section-shell skills-section">
+    <div class="section-title centered reveal">
+      <span>Skills</span>
+      <h2>Technical Skills</h2>
+      <p>No percentage labels, just the tools I use to build and support real systems.</p>
+    </div>
+
+    <div class="skill-grid">
+      @for (group of skillGroups; track group.category) {
+        <article class="skill-card reveal">
+          <h3>{{ group.category }}</h3>
+          <div class="chip-list">
+            @for (skill of group.skills; track skill) {
+              <span>{{ skill }}</span>
+            }
+          </div>
+        </article>
+      }
+    </div>
+  </section>
+
+  <section id="projects" class="section-shell projects-section">
+    <div class="section-title centered reveal">
+      <span>Projects</span>
+      <h2>Live Project Experience</h2>
+      <p>Enterprise systems from oil and gas operations to vessel management and payroll workflows.</p>
+    </div>
+
+    <div class="project-grid">
+      @for (project of projects; track project.title) {
+        <article class="project-card reveal">
+          <p class="project-client">{{ project.client }}</p>
+          <h3>{{ project.title }}</h3>
+          <p>{{ project.description }}</p>
+          <div class="chip-list">
+            @for (tech of project.stack; track tech) {
+              <span>{{ tech }}</span>
+            }
+          </div>
+          <ul>
+            @for (item of project.contributions; track item) {
+              <li>{{ item }}</li>
+            }
+          </ul>
+        </article>
+      }
+    </div>
+  </section>
+
+  <section id="blog" class="blog-banner">
+    <div class="blog-overlay">
+      <div class="blog-inner reveal">
+        <div class="mini-avatar">
+          <img src="hari-profile.jpg" alt="Hariharakumfgfdgfggdfgdar G" />
+        </div>
+        <h2>I'm <span>available</span> for full-stack development work</h2>
+        <p>
+          I prefer clean communication, requirement clarity, careful debugging,
+          and practical delivery that helps teams move faster with confidence.
+        </p>
+        <a class="button primary" href="#contact">Hire Me</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="section-shell contact-section">
+    <div class="section-title centered reveal">
+      <span>Contact</span>
+      <h2>Contact Me</h2>
+      <p>Let us discuss a full-stack role, enterprise module, dashboard, or backend API requirement.</p>
+    </div>
+
+    <div class="contact-info">
+      <article class="contact-card reveal">
+        <span>⌖</span>
+        <h3>Address</h3>
+        <p>{{ profile.location }} - {{ profile.postalCode }}</p>
+      </article>
+      <article class="contact-card reveal">
+        <span>☎</span>
+        <h3>Contact Number</h3>
+        <p>{{ profile.phone }}</p>
+      </article>
+      <article class="contact-card reveal">
+        <span>✉</span>
+        <h3>Email Address</h3>
+        <p>{{ profile.email }}</p>
+      </article>
+      <article class="contact-card reveal">
+        <span>◎</span>
+        <h3>LinkedIn</h3>
+        <a [href]="profile.linkedin" target="_blank" rel="noreferrer">hariharakumarg17</a>
+      </article>
+    </div>
+
+    <div class="contact-panel reveal">
+      <form class="contact-form">
+        <input name="name" type="text" autocomplete="name" [(ngModel)]="contact.name" placeholder="Your Name" />
+        <input name="email" type="email" autocomplete="email" [(ngModel)]="contact.email" placeholder="Your Email" />
+        <input name="subject" type="text" [(ngModel)]="contact.subject" placeholder="Subject" />
+        <textarea name="message" rows="6" [(ngModel)]="contact.message" placeholder="Message"></textarea>
+        <button class="button primary" type="button">Send Message</button>
+      </form>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>© {{ currentYear }} {{ profile.name }}. Full Stack Developer.</p>
+  </footer>
+</main>
