@@ -49,6 +49,7 @@ export class App {
     phone: '+91 9150189537',
     postalCode: '600100',
     linkedin: 'https://www.linkedin.com/in/hariharakumarg17',
+    github: 'https://github.com/hariharakumarg17',
   };
 
   protected readonly highlights = [
@@ -145,4 +146,20 @@ export class App {
     subject: '',
     message: '',
   };
+
+  protected async copyText(value: string): Promise<void> {
+    if (navigator.clipboard) {
+      await navigator.clipboard.writeText(value);
+      return;
+    }
+
+    const textarea = document.createElement('textarea');
+    textarea.value = value;
+    textarea.style.position = 'fixed';
+    textarea.style.opacity = '0';
+    document.body.appendChild(textarea);
+    textarea.select();
+    document.execCommand('copy');
+    document.body.removeChild(textarea);
+  }
 }
